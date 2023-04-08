@@ -1,14 +1,15 @@
 # List of server command variables
 
-g_gametype 0 = GT_FFA // free for all  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 = GT_TOURNAMENT // one on one tournament  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 = GT_SINGLE_PLAYER // single player ffa  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3 = GT_TEAM // team deathmatch  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4 = GT_CTF // capture the flag  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5 = GT_ELIMINATION // team elimination (Clan arena)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6 = GT_CTF_ELIMINATION // ctf elimination  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7 = GT_LMS // Last man standing  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8 = GT_MULTITOURNAMENT  
+| g_gametype | 0 | free for all                     |
+|------------|---|----------------------------------|
+|            | 1 | one on one tournament            |
+|            | 2 | single player ffa                |
+|            | 3 | team deathmatch                  |
+|            | 4 | capture the flag                 |
+|            | 5 | team elimination (Clan arena)    |
+|            | 6 | ctf elimination                  |
+|            | 7 | Last man standing                |
+|            | 8 | Multi-tournament (to be removed) |
   
 g_dmflags  
 g_videoflags  
