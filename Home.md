@@ -10,7 +10,62 @@
 |            | 6 | ctf elimination                  |
 |            | 7 | Last man standing                |
 |            | 8 | Multi-tournament (to be removed) |
+
+### Elimination specific server command variables  
+g_elimination_respawn  
+g_elimination_respawn_increment  
+g_elimination_selfdamage  
+g_elimination_startHealth  
+g_elimination_startArmor  
+g_elimination_healthReduction  
+g_elimination_bfg  
+g_elimination_grapple  
+g_elimination_roundtime  
+g_elimination_warmup  
+g_elimination_activewarmup  
+g_elimination_allgametypes  
+g_elimination_spawnitems  
+g_elimination_machinegun  
+g_elimination_shotgun  
+g_elimination_grenade  
+g_elimination_rocket  
+g_elimination_railgun  
+g_elimination_lightning  
+g_elimination_plasmagun  
+g_elimination_chain  
+g_elimination_mine  
+g_elimination_nail  
   
+g_elimination_lockspectator  
+g_elimination_ctf_oneway  
+  
+### Team balance  
+g_balanceNextgameNeedsBalance  
+g_balanceAutoGameStart  
+g_balanceAutoGameStartTime  
+g_balanceAutoGameStartScoreRatio  
+g_balanceSkillThres  
+g_balancePlaytime  
+g_balancePrintRoundPrediction  
+g_teamAutoJoin  
+g_teamForceBalance  
+g_teamForceQueue  
+g_teamAntiWinJoin  
+g_teamBalance  
+g_teamBalanceDelay  
+
+### Physics
+pmove_fixed  
+pmove_msec  
+pmove_float  
+pmove_autohop  
+g_gravity  
+g_gravityModifier  
+g_gravityJumppadFix  
+g_speed  
+g_knockback  
+  
+### Uncategorized  
 g_dmflags  
 g_videoflags  
 g_elimflags  
@@ -28,18 +83,14 @@ g_needpass
 g_maxclients  
 g_maxGameClients  
 g_dedicated  
-g_speed  
 g_spectatorSpeed  
-g_gravity  
-g_gravityModifier  
-g_gravityJumppadFix  
+
 g_damageScore  
 g_damageModifier  
 g_damagePlums  
 g_pushNotifications  
 g_pushNotificationsKnockback  
 g_cheats  
-g_knockback  
 g_quadfactor  
 g_forcerespawn  
 g_respawntime  
@@ -68,25 +119,9 @@ g_blood
 g_podiumDist  
 g_podiumDrop  
 g_allowVote  
-g_balanceNextgameNeedsBalance  
-g_balanceAutoGameStart  
-g_balanceAutoGameStartTime  
-g_balanceAutoGameStartScoreRatio  
-g_balanceSkillThres  
-g_balancePlaytime  
-g_balancePrintRoundPrediction  
-g_teamAutoJoin  
-g_teamForceBalance  
-g_teamForceQueue  
-g_teamAntiWinJoin  
-g_teamBalance  
-g_teamBalanceDelay  
 g_banIPs  
 g_filterBan  
 g_smoothClients  
-pmove_fixed  
-pmove_msec  
-pmove_float  
 g_floatPlayerPosition  
 g_rankings  
 g_listEntity  
@@ -96,7 +131,6 @@ g_blueclan
 
 g_enableDust  
 g_enableBreath  
-g_proxMineTimeout  
 g_music  
 g_spawnprotect  
 g_freeze  
@@ -109,32 +143,6 @@ g_thawRadius
 g_thawTimeDestroyedRemnant  
 g_thawTimeDied  
 g_autoThawTime  
-//Following for elimination:  
-g_elimination_respawn  
-g_elimination_respawn_increment  
-g_elimination_selfdamage  
-g_elimination_startHealth  
-g_elimination_startArmor  
-g_elimination_healthReduction  
-g_elimination_bfg  
-g_elimination_grapple  
-g_elimination_roundtime  
-g_elimination_warmup  
-g_elimination_activewarmup  
-g_elimination_allgametypes  
-g_elimination_spawnitems  
-g_elimination_machinegun  
-g_elimination_shotgun  
-g_elimination_grenade  
-g_elimination_rocket  
-g_elimination_railgun  
-g_elimination_lightning  
-g_elimination_plasmagun  
-g_elimination_chain  
-g_elimination_mine  
-g_elimination_nail  
-  
-g_elimination_lockspectator  
   
 g_swingGrapple  
 g_grapple  
@@ -157,11 +165,9 @@ g_coinTime
 g_regen  
 g_lms_lives  
 g_lms_mode  
-g_elimination_ctf_oneway  
 g_awardpushing //The server can decide if players are awarded for pushing people in lave etc.  
-g_persistantpowerups //Allow missionpack style persistant powerups?  
   
-g_catchup //Favors the week players  
+g_catchup //Favors the weak players  
   
 g_autonextmap //Autochange map  
 g_mappools //mappools to be used for autochange  
@@ -203,7 +209,6 @@ g_lagLightning //Adds a little lag to the lightninggun to make it less powerfull
 g_teleMissiles  
 g_teleMissilesMaxTeleports  
 g_pushGrenades  
-g_newShotgun  
 g_movement  
 g_crouchSlide  
 g_slideMode  
@@ -236,7 +241,6 @@ g_delagMissileImmediateRun
   
 g_teleporterPrediction   
   
-//g_tournamentMinSpawnDistance  
 g_tournamentSpawnsystem  
 g_ffaSpawnsystem  
   
@@ -316,15 +320,6 @@ g_tauntForceOn
 g_tauntTime  
 g_tauntAfterDeathTime  
   
-// weapon config  
-g_mgDamage  
-g_mgTeamDamage  
-g_railgunDamage  
-g_lgDamage  
-g_gauntDamage  
-  
-g_railJump  
-  
 g_teamslocked  
 g_autoTeamsUnlock  
 g_autoTeamsLock  
@@ -345,29 +340,6 @@ g_shaderremap_flag
 g_shaderremap_flagreset  
 g_shaderremap_banner  
 g_shaderremap_bannerreset  
-  
-//KK-OAX  
-g_sprees  
-g_altExcellent  
-g_spreeDiv  
-  
-//Command/Chat spamming/flooding  
-g_floodMaxDemerits  
-g_floodMinTime  
-g_floodChatMaxDemerits  
-g_floodChatMinTime  
-g_floodLimitUserinfo  
-  
-//Admin  
-g_admin  
-g_adminLog  
-g_adminParseSay  
-g_adminNameProtect  
-g_adminTempBan  
-g_adminMaxBan  
-g_specChat  
-g_publicAdminMessages  
-  
 g_maxWarnings  
 g_warningExpire  
   
@@ -382,5 +354,33 @@ g_unnamedRenameNounlist
   
 g_timestamp_startgame  
   
-//Devotion  
-pmove_autohop
+### KK-OAX  
+g_sprees  
+g_altExcellent  
+g_spreeDiv  
+  
+### Command/Chat spamming/flooding  
+g_floodMaxDemerits  
+g_floodMinTime  
+g_floodChatMaxDemerits  
+g_floodChatMinTime  
+g_floodLimitUserinfo  
+  
+### Admin  
+g_admin  
+g_adminLog  
+g_adminParseSay  
+g_adminNameProtect  
+g_adminTempBan  
+g_adminMaxBan  
+g_specChat  
+g_publicAdminMessages  
+
+### weapon config  
+g_mgDamage  
+g_mgTeamDamage  
+g_railgunDamage  
+g_lgDamage  
+g_gauntDamage  
+g_railJump  
+g_newShotgun  
