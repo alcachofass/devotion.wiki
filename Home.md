@@ -1,4 +1,25 @@
-# List of server command variables
+
+# Devotion Wiki
+
+This file consolidates the documentation found in the `docs/` folder into a single, web-friendly reference.
+
+## Table of Contents
+
+- [Game Types](#game-types)
+- [Bot CVARs](#bot-cvars)
+- [Bot Enhanced Architecture](#bot-enhanced-ai---overview)
+- [Client Commands](#client-commands)
+- [Client CVARs](#client-cvars)
+- [Client Commands (detailed)](#client-commands-detailed)
+- [Custom HUD](#custom-hud)
+- [Server](#server)
+- [Server CVARs](#server-cvars)
+- [Server Commands](#server-commands)
+- [Voting](#voting)
+- [Keys](#keys)
+
+---
+## Game Types
 
 | g_gametype | 0 | free for all                     |
 |------------|---|----------------------------------|
@@ -11,376 +32,173 @@
 |            | 7 | Last man standing                |
 |            | 8 | Multi-tournament (to be removed) |
 
-### Elimination specific server command variables  
-g_elimination_respawn  
-g_elimination_respawn_increment  
-g_elimination_selfdamage  
-g_elimination_startHealth  
-g_elimination_startArmor  
-g_elimination_healthReduction  
-g_elimination_bfg  
-g_elimination_grapple  
-g_elimination_roundtime  
-g_elimination_warmup  
-g_elimination_activewarmup  
-g_elimination_allgametypes  
-g_elimination_spawnitems  
-g_elimination_machinegun  
-g_elimination_shotgun  
-g_elimination_grenade  
-g_elimination_rocket  
-g_elimination_railgun  
-g_elimination_lightning  
-g_elimination_plasmagun  
-g_elimination_chain  
-g_elimination_mine  
-g_elimination_nail  
-  
-g_elimination_lockspectator  
-g_elimination_ctf_oneway  
-  
-### Team balance  
-g_balanceNextgameNeedsBalance  
-g_balanceAutoGameStart  
-g_balanceAutoGameStartTime  
-g_balanceAutoGameStartScoreRatio  
-g_balanceSkillThres  
-g_balancePlaytime  
-g_balancePrintRoundPrediction  
-g_teamAutoJoin  
-g_teamForceBalance  
-g_teamForceQueue  
-g_teamAntiWinJoin  
-g_teamBalance  
-g_teamBalanceDelay  
 
-### Physics
-pmove_fixed  
-pmove_msec  
-pmove_float  
-pmove_autohop  
-g_gravity  
-g_gravityModifier  
-g_gravityJumppadFix  
-g_speed  
-g_knockback  
-  
-### Uncategorized  
-g_dmflags  
-g_videoflags  
-g_elimflags  
-g_voteflags  
-g_fraglimit  
-g_timelimit  
-g_capturelimit  
-g_overtime  
-g_friendlyFire  
-g_friendlyFireReflect  
-g_friendlyFireReflectFactor  
-g_password  
-g_passwordVerifyConnected  
-g_needpass  
-g_maxclients  
-g_maxGameClients  
-g_dedicated  
-g_spectatorSpeed  
+## Bot CVARs
 
-g_damageScore  
-g_damageModifier  
-g_damagePlums  
-g_pushNotifications  
-g_pushNotificationsKnockback  
-g_cheats  
-g_quadfactor  
-g_forcerespawn  
-g_respawntime  
-g_inactivity  
-g_debugMove  
-g_debugDamage  
-g_debugAlloc  
-g_weaponRespawn  
-g_overrideWeaponRespawn  
-g_weaponTeamRespawn  
-g_motd  
-g_motdfile  
-g_helpfile  
-g_helpMotdWelcomePrefix  
-g_votemaps  
-g_recommendedMapsFile  
-g_votecustom  
-g_synchronousClients  
-g_warmup  
-g_doWarmup  
-g_restarted  
-g_logIPs  
-g_logfile  
-g_logfileSync  
-g_blood  
-g_podiumDist  
-g_podiumDrop  
-g_allowVote  
-g_banIPs  
-g_filterBan  
-g_smoothClients  
-g_floatPlayerPosition  
-g_rankings  
-g_listEntity  
-g_cubeTimeout  
-g_redclan  
-g_blueclan  
+Console variables that control bot AI, navigation, chat, and fill rules. Set them on the **server** (dedicated console, RCON, or `server.cfg`). Most apply as soon as they are changed; AAS-related settings usually matter when a map loads.
 
-g_enableDust  
-g_enableBreath  
-g_music  
-g_spawnprotect  
-g_freeze  
-g_freezeRespawnInplace  
-g_freezeHealth  
-g_freezeKnockback  
-g_freezeBounce  
-g_thawTime  
-g_thawRadius  
-g_thawTimeDestroyedRemnant  
-g_thawTimeDied  
-g_autoThawTime  
-  
-g_swingGrapple  
-g_grapple  
-  
-g_rockets  
-  
-//dmn_clowns suggestions (with my idea of implementing):  
-g_instantgib  
-g_vampire  
-g_vampireMaxHealth  
-  
-g_midAir  
-  
-g_coins  
-g_coinsFrag  
-g_coinsDefault  
-g_coinTime  
-  
-//Regen  
-g_regen  
-g_lms_lives  
-g_lms_mode  
-g_awardpushing //The server can decide if players are awarded for pushing people in lave etc.  
-  
-g_catchup //Favors the weak players  
-  
-g_autonextmap //Autochange map  
-g_mappools //mappools to be used for autochange  
-  
-g_voteNames  
-g_voteBan  
-g_voteGametypes  
-g_voteMinTimelimit  
-g_voteMaxTimelimit  
-g_voteMinFraglimit  
-g_voteMaxFraglimit  
-g_voteMinCapturelimit  
-g_voteMaxCapturelimit  
-g_voteMinBots  
-g_voteMaxBots  
-g_maxvotes  
-g_voteRepeatLimit  
-  
-g_nextmapVote  
-g_nextmapVotePlayerNumFilter  
-g_nextmapVoteCmdEnabled  
-g_nextmapVoteNumRecommended  
-g_nextmapVoteNumGametype  
-g_nextmapVoteTime  
-  
-g_humanplayers  
-  
-//used for voIP  
-g_redTeamClientNumbers  
-g_blueTeamClientNumbers  
-  
-//unlagged - server options  
-g_delagHitscan  
-g_delagAllowHitsAfterTele  
-g_truePing  
-sv_fps  
-g_lagLightning //Adds a little lag to the lightninggun to make it less powerfull  
-//unlagged - server options  
-g_teleMissiles  
-g_teleMissilesMaxTeleports  
-g_pushGrenades  
-g_movement  
-g_crouchSlide  
-g_slideMode  
-g_rampJump  
-g_additiveJump  
-g_fastSwim  
-g_lavaDamage  
-g_slimeDamage  
-g_allowTimenudge  
-g_fastSwitch  
-g_fastWeapons  
-g_regularFootsteps  
-g_smoothStairs  
-g_overbounce  
-g_bobup  
-g_passThroughInvisWalls  
-g_ambientSound   
-g_rocketSpeed   
-g_maxExtrapolatedFrames   
-g_delagMissileMaxLatency   
-g_delagMissileDebug   
-g_delagMissiles   
-g_delagMissileLimitVariance  
-g_delagMissileLimitVarianceMs  
-g_delagMissileBaseNudge   
-g_delagMissileLatencyMode   
-g_delagMissileCorrectFrameOffset   
-g_delagMissileNudgeOnly   
-g_delagMissileImmediateRun   
-  
-g_teleporterPrediction   
-  
-g_tournamentSpawnsystem  
-g_ffaSpawnsystem  
-  
-g_ra3compat  
-g_ra3maxArena  
-g_ra3forceArena  
-g_ra3nextForceArena  
-  
-#ifdef WITH_MULTITOURNAMENT  
-g_multiTournamentGames  
-g_multiTournamentAutoRePair  
-g_multiTournamentEndgameRePair  
-#endif  
-  
-g_enableGreenArmor  
-  
-g_readSpawnVarFiles  
-  
-g_damageThroughWalls  
-  
-g_pingEqualizer  
-g_eqpingMax  
-g_eqpingAuto  
-g_eqpingAutoConvergeFactor  
-g_eqpingAutoInterval  
-g_eqpingSavedPing  
-g_eqpingAutoTourney  
-  
-g_autoClans  
-  
-g_quadWhore  
-  
-g_killDropsFlag  
-  
-g_killSafety  
-g_killDisable  
-  
-g_startWhenReady  
-g_autoStartTime  
-g_autoStartMinPlayers  
-g_countDownHealthArmor  
-g_spawnHealthBonus  
-g_powerupGlows  
-g_screenShake  
-g_allowForcedModels  
-g_brightModels  
-g_brightPlayerShells  
-g_brightPlayerOutlines  
-g_friendsWallHack  
-g_friendsFlagIndicator  
-g_specShowZoom  
-g_itemPickup  
-g_itemDrop  
-g_usesRatVM  
-g_usesRatEngine  
-g_mixedMode  
-g_broadcastClients  
-g_useExtendedScores  
-g_statsboard  
-g_duelStats  
-g_exportStats  
-g_exportStatsServerId  
-g_predictMissiles  
-g_altFlags  
-g_maxBrightShellAlpha  
-g_allowDuplicateGuid  
-  
-g_botshandicapped  
-g_bots_randomcolors  
-  
-g_pingLocationAllowed  
-g_pingLocationRadius  
-g_pingLocationFov  
-  
-g_tauntAllowed  
-g_tauntForceOn  
-g_tauntTime  
-g_tauntAfterDeathTime  
-  
-g_teamslocked  
-g_autoTeamsUnlock  
-g_autoTeamsLock  
-g_tourneylocked  
-g_specMuted  
-g_tournamentMuteSpec  
-  
-g_timeoutAllowed  
-g_timeinAllowed  
-g_timeoutTime  
-g_timeoutOvertimeStep  
-  
-g_autoFollowKiller  
-g_autoFollowSwitchTime  
-  
-g_shaderremap  
-g_shaderremap_flag  
-g_shaderremap_flagreset  
-g_shaderremap_banner  
-g_shaderremap_bannerreset  
-g_maxWarnings  
-g_warningExpire  
-  
-g_minNameChangePeriod  
-g_maxNameChanges  
-  
-g_allowDuplicateNames  
-  
-g_unnamedPlayersAllowed  
-g_unnamedRenameAdjlist  
-g_unnamedRenameNounlist  
-  
-g_timestamp_startgame  
-  
-### KK-OAX  
-g_sprees  
-g_altExcellent  
-g_spreeDiv  
-  
-### Command/Chat spamming/flooding  
-g_floodMaxDemerits  
-g_floodMinTime  
-g_floodChatMaxDemerits  
-g_floodChatMinTime  
-g_floodLimitUserinfo  
-  
-### Admin  
-g_admin  
-g_adminLog  
-g_adminParseSay  
-g_adminNameProtect  
-g_adminTempBan  
-g_adminMaxBan  
-g_specChat  
-g_publicAdminMessages  
+**Origin:** *Vanilla:* Quake III Arena; *Devotion:* Devotion-specific behavior.
 
-### weapon config  
-g_mgDamage  
-g_mgTeamDamage  
-g_railgunDamage  
-g_lgDamage  
-g_gauntDamage  
-g_railJump  
-g_newShotgun  
+(Source: BOT-CVARS.md)
+
+| Name | Origin | Default | Valid values | Description |
+|------|--------|---------|--------------|-------------|
+| `bot_aasoptimize` | Vanilla | `0` | 0 or 1 | When `1`, allows the bot navigation library to optimize the map's AAS data when it is built or loaded. |
+| `bot_challenge` | Vanilla | `0` | 0 or 1 | Harder bots on **legacy** aim: steadier tracking and snap-to-target when locked on. No effect when `bot_enhanced` is on (enhanced harness ignores this cvar). |
+| `bot_developer` | Vanilla | `0` | 0 or 1 | Extra bot-library debug output. Requires `sv_cheats 1`. |
+| `bot_debugAim` | Devotion | `0` | 0 or 1 | Publishes bot aim on `ps.grapplePoint`, `STAT_EXTFLAGS` (`EXTFL_BOT_AIM_DEBUG`), and `ent->s.origin2` for `cg_debugBotAim`. Works with or without enhanced aim. Requires `sv_cheats 1`. |
+| `bot_enable` | Vanilla | `0` | 0 or 1 | Master switch: bots only load and play when `1`. Usually set in `server.cfg` (provided by the engine, not the game module). |
+| `bot_enhanced` | Devotion | `0` | 0 or 1 | Master switch for all Devotion bot AI upgrades: aim harness, smart weapons, tactics, items, item timing (per gametype), movement (RJ + walkoff), position, opponent (1v1), nav guard, combat intent. When `0`, behavior matches vanilla. Saved to config. |
+| ... | ... | ... | ... | ... |
+
+Refer to the original file `BOT-CVARS.md` for the complete table and deprecated cvar notes.
+
+---
+
+## Bot enhanced AI - overview
+
+Devotion’s `bot_enhanced` path layers stronger aim, weapons, combat, items, movement, and 1v1 beliefs on top of vanilla botlib. When `bot_enhanced` is `0`, bots behave like stock Q3A.
+
+(Source: BOT-ENHANCED-ARCHITECTURE.md)
+
+### Highlights
+
+- Think vs Input separation (Think: `bot_thinktime` decisions; Input: per-frame actuation).
+- Module list: aim harness, weapon select, tactics, move harness, items, position, opponent, nav guard.
+- Cvars: `bot_enhanced`, `bot_enhanced_debug`, `bot_navstuck_debug`, `bot_debugAim`.
+
+See the full architecture doc for diagrams, sequence flow, and implementation file references.
+
+---
+
+## Client Commands
+
+Quick usage notes and example client config snippets.
+
+(Source: CLIENT.md)
+
+```
+pro 0                            // Unsets team/enemy model/color cvars
+pro 1                            // Sets enemy model to green keel/pm, teamModel to white doom/pm
+```
+
+Configuring player models, HUD selection, and quick start instructions appear in the original `CLIENT.md`.
+
+---
+
+## Client CVARs
+
+Client-side variables registered by the `cgame` module (`cg_*`, plus related names). Change from the console or your config. Some require `vid_restart` when latched.
+
+(Source: CLIENT-CVARS.md)
+
+This document lists many client-visible cvars such as `cg_fov`, `cg_hudMode`, `cg_crosshairSize`, `cg_drawFPS`, `cg_hudFiles`, and dozens of Devotion-specific `cg_*` overrides. For the full table consult `CLIENT-CVARS.md`.
+
+---
+
+## Client Commands (detailed)
+
+Exhaustive listing of client console commands for Devotion. Local commands run in cgame on your machine; server commands are forwarded to the game server.
+
+(Source: CLIENT-COMMANDS.md)
+
+Examples:
+
+- `+scores` / `-scores` — hold/release to show scoreboard.
+- `hud <0-2>` — switch HUD presets.
+- `reloadHUD` — reload SuperHUD / Menu HUD for current `cg_hudMode`.
+- `rec [name]` — start demo recording with a sensible filename.
+
+See `CLIENT-COMMANDS.md` for the full table.
+
+---
+
+## Custom HUD
+
+Devotion supports three HUD backends: Legacy (0), SuperHUD (1), and Menu HUD (2). See `HUD.md` for installation and compatibility notes.
+
+Quick commands:
+
+```
+seta cg_hudMode "1"   // SuperHUD
+reloadHUD
+```
+
+Compatibility notes and installation steps for SuperHUD and Quake Live menu HUDs are in `HUD.md`.
+
+---
+
+## Server
+
+Server launch example and minimal `server.cfg` snippets.
+
+(Source: SERVER.md)
+
+Example launch:
+
+```
+quake3-server +set dedicated 2 +set fs_game devotion +exec server.cfg
+```
+
+Minimal `server.cfg` excerpt includes `sv_hostname`, `sv_maxclients`, `rconpassword`, bot settings, and weapon damage tuning.
+
+Admin system and `admin.dat` overview (permissions, levels, common `!` commands) are documented in the original `SERVER.md`.
+
+---
+
+## Server CVARs
+
+Server game variables registered by the `qagame` module. Many require RCON or `server.cfg` and may need a map restart.
+
+(Source: SERVER-CVARS.md)
+
+Includes hundreds of server cvars such as `timelimit`, `fraglimit`, `g_gametype`, `g_admin`, `g_balance*`, `g_delag*`, `g_vote*`, `g_spawnprotect`, `g_regen`, movement presets (`g_movement`), and many Devotion-specific tuning flags.
+
+Consult `SERVER-CVARS.md` for the complete, alphabetized table and notes.
+
+---
+
+## Server Commands
+
+Commands handled by the Devotion game module. Use from the in-game console while connected, or from the server console on a listen or dedicated host.
+
+(Source: SERVER-COMMANDS.md)
+
+Common examples:
+
+- `addbot` — add a bot.
+- `callvote` / `callteamvote` — start a vote.
+- `shuffle`, `balance` — team management.
+- `status`, `kick`, `ban` related admin commands.
+
+See `SERVER-COMMANDS.md` for the full command table and notes.
+
+---
+
+## Voting
+
+How player voting works, voteable verbs, gametype IDs, and related cvars.
+
+(Source: VOTING.md)
+
+Key points:
+
+- `callvote <verb>` starts a vote; `vote yes` / `vote no` cast ballots.
+- Default `g_voteNames` exposes common verbs like `map`, `timelimit`, `fraglimit`, `bots`, and `shuffle`.
+- Custom votes defined in `g_votecustomfile` enable operator-defined actions.
+
+---
+
+## Keys
+
+Assets and licensing notes for skeleton key models bundled with the mod.
+
+(Source: keys.md)
+
+Includes file lists for models and textures with licensing information. See `keys.md` for full text.
+
+---
+
+## Notes and next steps
+
+This consolidated file groups content for easy web posting; for the authoritative tables (long cvar and command tables) see the original files in `docs/`.
